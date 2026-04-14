@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Coze Web Chat</title>
+    <style>
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        background: #0b0f17;
+      }
+    </style>
+  </head>
+  <body>
+
+    <script src="https://lf-cdn.coze.cn/obj/unpkg/flow-platform/chat-app-sdk/1.2.0-beta.19/libs/cn/index.js"></script>
+    <script>
+      new CozeWebSDK.WebChatClient({
+        config: {
+          type: 'bot',
+          bot_id: 'app_bot_id',
+          isIframe: false,
+        },
+        componentProps: {
+          title: 'Coze-zhujunyue',
+        },
+        auth: {
+          type: 'token',
+          token: 'you_token_pat_xxxx',
+          onRefreshToken: function () {
+            return 'you_token_pat_xxxx'
+          }
+        }
+      });
+    </script>
+  </body>
+</html>
+
